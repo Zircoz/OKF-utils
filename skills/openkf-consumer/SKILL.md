@@ -1,6 +1,7 @@
 ---
 name: openkf-consumer
 description: Instructs the agent on how to read, navigate, and consume an Open Knowledge Format (OKF) bundle.
+tags: [okf, knowledge-format, google, consumer, data-catalog]
 ---
 
 # openkf-consumer
@@ -41,12 +42,18 @@ Concepts link to each other using standard markdown links.
 ### 4. Special Files
 
 - `index.md`: Used for progressive disclosure. Does not represent a concept.
-- `log.md`: Chronological history of updates.
+- `log.md`: Chronological change history. Contains `## YYYY-MM-DD` headings (newest first) with bullet entries beneath each date. Read this to understand when the bundle was last updated and what changed.
 
 ## How to explore an OKF bundle
 
 1. Find the root of the bundle.
-2. Read the root `index.md` if it exists.
-3. Follow the links in the `index.md` to explore subdirectories or top-level concepts.
-4. When you open a concept `.md` file, parse its YAML frontmatter to understand its metadata, then read the markdown body.
-5. Follow cross-links to related concepts, but do not fail if the link points to a non-existent file.
+2. Look for a root `index.md`. If it exists, read it — it lists concepts and subdirectories grouped by section. If the root `index.md` contains an `okf_version` field, note it. If the version is unrecognised, proceed with best-effort parsing — do not abort.
+3. If there is **no** root `index.md`, list the directory directly: treat every `.md` file (except `log.md`) as a concept document, and recurse into subdirectories.
+4. Follow links from `index.md` (or your directory listing) to explore the rest of the bundle.
+5. When you open a concept `.md` file, parse its YAML frontmatter to understand its metadata, then read the markdown body.
+6. Follow cross-links to related concepts, but do not fail if the link points to a non-existent file.
+
+## References
+
+- [OKF Specification v0.1](https://github.com/GoogleCloudPlatform/knowledge-catalog/blob/main/okf/SPEC.md)
+- [OKF Sample Bundles](https://github.com/GoogleCloudPlatform/knowledge-catalog/tree/main/okf/bundles)
